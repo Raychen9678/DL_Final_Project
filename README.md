@@ -40,7 +40,7 @@
 | Logistic Regression | 0.103 |
 | MLP | 0.159 |
 | LightGBM（對照組） | **0.161** |
-| 圖片模型、融合 | 待 Kaggle GPU |
+| 圖片模型、融合 | **E3 0.163/E4 0.151** |
 
 **Kaggle 實際提交**（LightGBM）：private **0.149**、public 0.171，與本地 CV 0.161 接近 → 按病人切的驗證方式可靠。
 
