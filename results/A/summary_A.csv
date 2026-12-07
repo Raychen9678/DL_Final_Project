@@ -1,0 +1,5 @@
+exp,model,params_m,oof_pauc,minutes,status,與 BASE 差
+BASE,efficientnet_b0,4.01,0.1379,36.6,完成,0.0
+A1,simple_cnn,1.17,0.0864,31.6,完成,-0.05149999999999999
+A2,resnet18,11.18,0.1524,36.0,完成,0.014500000000000013
+A3,vit_tiny,5.5,0.1493,35.8,完成,0.011399999999999993

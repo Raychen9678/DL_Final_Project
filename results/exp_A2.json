@@ -1,0 +1,41 @@
+{
+ "exp": "A2",
+ "member": "A",
+ "variable": "模型架構",
+ "change": {
+  "model": "resnet18"
+ },
+ "kind": "image",
+ "cfg": {
+  "model": "resnet18",
+  "img": 128,
+  "optimizer": "adamw",
+  "lr": 0.0003,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 20,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 4,
+  "pretrained": true
+ },
+ "oof_pauc": 0.15236855292426651,
+ "fold_pauc": [
+  0.1457496157022965,
+  0.157037949400016,
+  0.1768917960946059,
+  0.1483367434836534,
+  0.16188093526328293
+ ],
+ "params_m": 11.177025,
+ "minutes": 36.03276553551356,
+ "norm_mean": [
+  0.485,
+  0.456,
+  0.406
+ ]
+}

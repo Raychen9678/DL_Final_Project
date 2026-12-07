@@ -1,0 +1,43 @@
+{
+ "exp": "A1",
+ "member": "A",
+ "variable": "模型架構",
+ "change": {
+  "model": "simple_cnn",
+  "lr": 0.001,
+  "pretrained": false
+ },
+ "kind": "image",
+ "cfg": {
+  "model": "simple_cnn",
+  "img": 128,
+  "optimizer": "adamw",
+  "lr": 0.001,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 20,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 4,
+  "pretrained": false
+ },
+ "oof_pauc": 0.08641471364935646,
+ "fold_pauc": [
+  0.11435976231426455,
+  0.09906987779235986,
+  0.15825739511503506,
+  0.10418702861935594,
+  0.06300986062219235
+ ],
+ "params_m": 1.174433,
+ "minutes": 31.557170943419138,
+ "norm_mean": [
+  0.485,
+  0.456,
+  0.406
+ ]
+}

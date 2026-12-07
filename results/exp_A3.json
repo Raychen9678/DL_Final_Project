@@ -1,0 +1,42 @@
+{
+ "exp": "A3",
+ "member": "A",
+ "variable": "模型架構",
+ "change": {
+  "model": "vit_tiny",
+  "lr": 0.0001
+ },
+ "kind": "image",
+ "cfg": {
+  "model": "vit_tiny",
+  "img": 128,
+  "optimizer": "adamw",
+  "lr": 0.0001,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 20,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 4,
+  "pretrained": true
+ },
+ "oof_pauc": 0.14929592508371778,
+ "fold_pauc": [
+  0.15095655168895214,
+  0.14528895838919226,
+  0.17248587570621465,
+  0.1419598343481926,
+  0.1728129526645201
+ ],
+ "params_m": 5.499265,
+ "minutes": 35.75003805160522,
+ "norm_mean": [
+  0.5,
+  0.5,
+  0.5
+ ]
+}
