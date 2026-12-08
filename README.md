@@ -19,6 +19,7 @@
 | | 看整體做法、用了哪些模型、結果如何 | [docs/02_模型與實驗.md](docs/02_模型與實驗.md) |
 | | 寫書面報告 | [report/書面報告_草稿.md](report/書面報告_草稿.md) |
 | | 一份 PDF 看懂整個專題（9 頁：現在該做什麼、方法、結果、分工） | [docs/ISIC2024_專題說明.pdf](docs/ISIC2024_專題說明.pdf) |
+| | **看 W14 簡報（12/9 繳交）** | 👉 [Canva 簡報（W14）](https://www.canva.com/design/DAHdHKaLaYk/x6TBf7QC7NSlwMQSmaZYKg/edit) |
 | | 看 W12 簡報 | [Canva 簡報](https://www.canva.com/design/DAHbJGLOTRo/V8vQRciYleZlanllEZBFSA/edit) |
 
 ---
@@ -50,6 +51,8 @@
 詳細結果與消融實驗 → [docs/02_模型與實驗.md](docs/02_模型與實驗.md)；全組比較表 → [results/summary.md](results/summary.md)
 
 ## 全組進度（12/8 晚上更新）
+
+📎 **W14 簡報（Canva，全組共用）**：<https://www.canva.com/design/DAHdHKaLaYk/x6TBf7QC7NSlwMQSmaZYKg/edit>
 
 | 組員 | 變因 | 實驗 | 結果（OOF pAUC，與自己的 BASE 比） | 結論／W15 合併建議 | W14 簡報 |
 |---|---|---|---|---|---|
