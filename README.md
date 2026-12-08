@@ -93,6 +93,7 @@
 │   ├── isic2024_image_models.ipynb   圖片實驗（改 EXP 跑不同設定）
 │   ├── isic2024_image_models_A_all.ipynb  組員 A 一次跑完 BASE、A1–A3＋架構比較圖
 │   ├── isic2024_image_models_C_all.ipynb  組員 C 一次跑完 BASE、C1–C4
+│   ├── isic2024_image_models_D_all.ipynb  組員 D 一次跑完 D1–D4＋不平衡處理比較圖
 │   ├── isic2024_multimodal.ipynb     多模態網路（E4）
 │   └── isic2024_submission.ipynb     融合、最終提交（E3）
 ├── src/
