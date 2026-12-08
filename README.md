@@ -17,10 +17,10 @@
 | ③ | 看我自己的任務卡（要跑什麼、簡報哪頁、報告寫哪節） | [docs/04_任務卡.md](docs/04_任務卡.md) |
 | | 跑我負責的實驗（照步驟點，不用裝東西） | [docs/01_操作說明.md](docs/01_操作說明.md) |
 | | 看整體做法、用了哪些模型、結果如何 | [docs/02_模型與實驗.md](docs/02_模型與實驗.md) |
+| | **看全組實驗分數比較表** | 👉 [results/summary.md](results/summary.md) |
 | | 寫書面報告 | [report/書面報告_草稿.md](report/書面報告_草稿.md) |
-| | 一份 PDF 看懂整個專題（9 頁：現在該做什麼、方法、結果、分工） | [docs/ISIC2024_專題說明.pdf](docs/ISIC2024_專題說明.pdf) |
 | | **看 W14 簡報（12/9 繳交）** | 👉 [Canva 簡報（W14）](https://www.canva.com/design/DAHdHKaLaYk/x6TBf7QC7NSlwMQSmaZYKg/edit) |
-| | 看 W12 簡報 | [Canva 簡報](https://www.canva.com/design/DAHbJGLOTRo/V8vQRciYleZlanllEZBFSA/edit) |
+| | 看 W12 簡報（11/25 已繳交） | [Canva 簡報](https://www.canva.com/design/DAHbJGLOTRo/V8vQRciYleZlanllEZBFSA/edit) |
 
 ---
 
@@ -63,8 +63,8 @@
 | E 郭奕和 | 輸入資料與融合 | ✅ E1–E4、LightGBM（E3 只有整體分數，沒有 json） | E1 0.103、E2 0.159、LightGBM 0.161；E4 **0.151（+0.013，5 折全贏）**、E3 0.163（只比同次 LightGBM 高 0.005） | 圖片加表格有幫助，但表格本身資訊量較大；最終提交用 E3 流程 → [results/E](results/E/README.md) | ⏳（另負責整合 10 頁） |
 
 **彙整時要注意**
-- **BASE 在不同環境分數不同**：Kaggle 上 A、C 跑的 BASE 每折完全相同（0.1379，可重現）；D 在本機跑是 0.1463。所以 **D1–D4 要跟 D 自己的 BASE 比**，`results/summary.md` 裡 D 那幾列的「與 BASE 差」（以 0.1379 算）不能直接用。
-- **E 還缺檔案**：`results/E/README.md` 列的 `exp_BASE_E重跑.json`、`history_BASE.csv`、`figures/E/curves_BASE.png` 還沒上傳；`results/E/oof_E4.csv`（14 MB）README 說不放 GitHub 但其實傳上來了。
+- **BASE 在不同環境分數不同**：Kaggle 上 A、C 跑的 BASE 每折完全相同（0.1379，可重現）；D 在本機跑是 0.1463。所以 **D1–D4 要跟 D 自己的 BASE 比**（`results/summary.md` 已經自動這樣算，D 那幾列有 ＊ 註記）。
+- **E 還缺檔案**：`results/E/README.md` 列的 `exp_BASE_E重跑.json`、`history_BASE.csv`、`figures/E/curves_BASE.png` 還沒上傳。
 - 只跑一個隨機種子，差距小於約 0.01（各折標準差）的都視為沒有差別。目前超過這個門檻的只有：A2、A3、E4 變好；A1、C1、D1 變差（D1 只超過一點，主要證據是 5 折輸 4 折）。
 
 **接下來**
@@ -84,59 +84,48 @@
 
 每個人要做什麼 → [docs/04_任務卡.md](docs/04_任務卡.md)
 
-## W12 繳交檢核表（11/25 前）
+## W12 簡報（已繳交）
 
-📎 **簡報（Canva）**：<https://www.canva.com/design/DAHbJGLOTRo/V8vQRciYleZlanllEZBFSA/edit>
-
-老師要求：清晰易懂的簡報 **5 頁以上**（標題頁不算），一組一份。我們的簡報共 8 頁。
-
-| 老師要求 | 簡報頁 | 內容 | 參考來源 | 負責人 |
-|---|---|---|---|---|
-| （標題頁） | P1 封面 | 題目、組號、組員 | — | E |
-| 介紹競賽任務 | P2 任務與評分 | 二元分類、pAUC（TPR ≥ 80%）、Code Competition | 競賽頁 | B |
-| 舉例說明資料的長相 | P3 資料的長相 | 3 張惡性 + 3 張良性病灶圖、metadata 範例 | ISIC 官方資料 | C |
-| 資料分析：類別、變數分布 | P4 資料分析（一） | 類別長條圖、每人圖片數直方圖、各部位惡性比例 | 本組自寫 `src/eda.py` | D |
-| 資料分析：目標與特徵的關係 | P5 資料分析（二） | 相關性熱力圖、箱型圖、只看一個欄位 vs 組合 70 個欄位的誤判比較 | 本組 baseline notebook | D |
-| 預期的實作方法（**附來源**） | P6 方法 | 模型規劃、共同訓練設定 | **3 個 Kaggle 連結（已附）** | A |
-| 初步實驗結果 | P7 初步結果 | LR 0.103 / MLP 0.159 / LightGBM 0.161、ROC 圖 | 本組實驗 | E |
-| 分工模式 | P8 分工 | 變因分工表、Round 制時程 | — | E |
-
-**繳交前最後確認**（E 負責）
-- [ ] 封面組號、所有 `[組員 X]` 換成真名
-- [x] P7 填入 Kaggle 分數（private 0.149 / public 0.171）
-- [ ] 8 頁逐頁看過，沒有跑版
-- [ ] 參考 Kaggle Code 的頁面都附上網址（目前只有 P6，已附）
-- [ ] 簡報頁 **Share → Export → PowerPoint** 匯出後繳交
-
-每人檢查自己負責的那頁內容，講稿在每頁的備註欄。
+11/25 已繳交 8 頁簡報：<https://www.canva.com/design/DAHbJGLOTRo/V8vQRciYleZlanllEZBFSA/edit>
 
 ## 資料夾結構
 
 ```
-├── README.md
-├── docs/                         說明文件：00 專題說明、01 操作說明、02 模型與實驗、03 分工與時程、04 任務卡
-├── notebooks/
-│   ├── isic2024_baseline.ipynb       metadata baseline + EDA 圖
-│   ├── isic2024_image_models.ipynb   圖片實驗（改 EXP 跑不同設定）
-│   ├── isic2024_image_models_A_all.ipynb  組員 A 一次跑完 BASE、A1–A3＋架構比較圖
-│   ├── isic2024_image_models_B_all.ipynb  組員 B 一次跑完 B1–B4
-│   ├── isic2024_image_models_C_all.ipynb  組員 C 一次跑完 BASE、C1–C4
-│   ├── isic2024_image_models_D_all.ipynb  組員 D 一次跑完 D1–D4＋不平衡處理比較圖
-│   ├── isic2024_image_models_D_all_local.ipynb  組員 D 本機版（已執行，含 BASE、D1–D4 輸出）
-│   ├── isic2024_multimodal.ipynb     多模態網路（E4）
-│   └── isic2024_submission.ipynb     融合、最終提交（E3）
-├── src/
+├── README.md                 ← 你在這裡
+├── docs/                     說明文件（照編號看）
+│   ├── 00_專題說明.md            專題在做什麼、名詞解釋
+│   ├── 01_操作說明.md            怎麼在 Kaggle 跑實驗
+│   ├── 02_模型與實驗.md          整體做法、模型、各階段結果
+│   ├── 03_分工與時程.md          誰負責哪個變因、實驗編號、時程
+│   └── 04_任務卡.md              每個人的任務卡
+├── notebooks/                在 Kaggle 上跑的 notebook
+│   ├── isic2024_baseline.ipynb       表格模型 baseline + EDA 圖（輸出在 figures/baseline）
+│   ├── isic2024_image_models.ipynb   圖片實驗通用版（改 EXP 跑不同設定）
+│   ├── isic2024_image_models_A_all.ipynb  A 一次跑完 BASE、A1–A3
+│   ├── isic2024_image_models_B_all.ipynb  B 一次跑完 B1–B4
+│   ├── isic2024_image_models_C_all.ipynb  C 一次跑完 BASE、C1–C4
+│   ├── isic2024_image_models_D_all.ipynb  D 的 Kaggle 版（D 實際是用下面的本機版跑，程式相同）
+│   ├── isic2024_image_models_D_all_local.ipynb  D 本機版（實際結果，含 BASE、D1–D4 輸出）
+│   ├── isic2024_multimodal.ipynb     E4 多模態網路
+│   └── isic2024_submission.ipynb     E3 融合、最終提交
+├── src/                      本機跑的 Python 程式
 │   ├── config.py           路徑與參數
 │   ├── download_data.py    下載資料
-│   ├── eda.py              資料分析
+│   ├── eda.py              資料分析（產生 figures/eda_*.png）
 │   ├── features.py         特徵、共用的 5 折切分
 │   ├── metric.py           官方 pAUC
 │   ├── train_lgbm.py       LightGBM
 │   ├── train_mlp.py        LR、MLP、消融實驗
-│   └── collect_results.py  彙整全組實驗結果
-├── figures/                實驗結果圖（A、C、D 各自的圖在 figures/A、C、D）
-├── results/                各人的實驗結果 json、全組比較表 summary.md；各組詳細結果在 results/A、C、D
-├── report/                 書面報告草稿
+│   └── collect_results.py  彙整全組結果 → results/summary.md
+├── results/                實驗分數（說明見 results/README.md）
+│   ├── summary.md              👉 全組比較表
+│   ├── exp_*.json              每個實驗的分數
+│   └── A/ C/ D/ E/             各組員的訓練紀錄和說明
+├── figures/                圖
+│   ├── eda_*.png、05–08_*.png  資料分析、表格模型的圖（docs 和報告有用到）
+│   ├── baseline/               baseline notebook 的輸出圖
+│   └── A/ C/ D/ E/             各組員實驗的圖（Kaggle 跑完直接產生）
+├── report/                 W14 各人報告（A、C）、書面報告草稿
 └── data/、models/、reports/  執行後產生（不上傳）
 ```
 
