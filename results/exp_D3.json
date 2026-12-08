@@ -1,0 +1,42 @@
+{
+ "exp": "D3",
+ "member": "D",
+ "variable": "加權 loss",
+ "change": {
+  "loss": "pos_weight",
+  "pos_weight": 5.0
+ },
+ "kind": "image",
+ "cfg": {
+  "model": "efficientnet_b0",
+  "img": 128,
+  "optimizer": "adamw",
+  "lr": 0.0003,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 20,
+  "loss": "pos_weight",
+  "pos_weight": 5.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 0,
+  "pretrained": true
+ },
+ "oof_pauc": 0.14820929043727432,
+ "fold_pauc": [
+  0.1469275015115116,
+  0.14701612030725952,
+  0.1660803205086894,
+  0.12747431188006056,
+  0.16287528955748398
+ ],
+ "params_m": 4.008829,
+ "minutes": 31.057707746823628,
+ "norm_mean": [
+  0.485,
+  0.456,
+  0.406
+ ]
+}

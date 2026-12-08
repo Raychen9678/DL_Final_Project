@@ -1,0 +1,41 @@
+{
+ "exp": "D1",
+ "member": "D",
+ "variable": "抽樣比例",
+ "change": {
+  "neg_ratio": 5
+ },
+ "kind": "image",
+ "cfg": {
+  "model": "efficientnet_b0",
+  "img": 128,
+  "optimizer": "adamw",
+  "lr": 0.0003,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 5,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 0,
+  "pretrained": true
+ },
+ "oof_pauc": 0.13582125214444155,
+ "fold_pauc": [
+  0.1427248669132432,
+  0.13204573437477946,
+  0.15171908229683573,
+  0.13870901747731268,
+  0.13757391327997232
+ ],
+ "params_m": 4.008829,
+ "minutes": 22.842526467641196,
+ "norm_mean": [
+  0.485,
+  0.456,
+  0.406
+ ]
+}

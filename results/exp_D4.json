@@ -1,0 +1,41 @@
+{
+ "exp": "D4",
+ "member": "D",
+ "variable": "Focal loss",
+ "change": {
+  "loss": "focal"
+ },
+ "kind": "image",
+ "cfg": {
+  "model": "efficientnet_b0",
+  "img": 128,
+  "optimizer": "adamw",
+  "lr": 0.0003,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 20,
+  "loss": "focal",
+  "pos_weight": 1.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 0,
+  "pretrained": true
+ },
+ "oof_pauc": 0.1469460892143842,
+ "fold_pauc": [
+  0.15166952075546591,
+  0.1389693287282032,
+  0.16365985693110777,
+  0.1403914746421906,
+  0.161282105554419
+ ],
+ "params_m": 4.008829,
+ "minutes": 35.73639842669169,
+ "norm_mean": [
+  0.485,
+  0.456,
+  0.406
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "exp": "BASE",
+ "member": "全部",
+ "variable": "共同基準",
+ "change": {},
+ "kind": "image",
+ "cfg": {
+  "model": "efficientnet_b0",
+  "img": 128,
+  "optimizer": "adamw",
+  "lr": 0.0003,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 20,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 0,
+  "pretrained": true
+ },
+ "oof_pauc": 0.14628514833235232,
+ "fold_pauc": [
+  0.15433308309559615,
+  0.13742282937969502,
+  0.16423148804536955,
+  0.13476312903375537,
+  0.15088820686613363
+ ],
+ "params_m": 4.008829,
+ "minutes": 34.51770764986674,
+ "norm_mean": [
+  0.485,
+  0.456,
+  0.406
+ ]
+}

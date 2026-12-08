@@ -37,14 +37,36 @@
 
 | 模型 | pAUC |
 |---|---|
-| Logistic Regression | 0.103 |
-| MLP | 0.159 |
-| LightGBM（對照組） | **0.161** |
-| 圖片模型、融合 | **E3 0.163/E4 0.151** |
+| Logistic Regression（只用表格） | 0.103 |
+| MLP（只用表格） | 0.159 |
+| LightGBM（只用表格，對照組） | **0.161** |
+| 圖片：EfficientNet-B0（BASE） | 0.138（Kaggle）／0.146（D 本機） |
+| 圖片：ResNet-18（A2，目前最好的圖片模型） | **0.152** |
+| 融合 | E3 0.163／E4 0.151（json 尚未上傳） |
 
 **Kaggle 實際提交**（LightGBM）：private **0.149**、public 0.171，與本地 CV 0.161 接近 → 按病人切的驗證方式可靠。
 
-詳細結果與消融實驗 → [docs/02_模型與實驗.md](docs/02_模型與實驗.md)
+詳細結果與消融實驗 → [docs/02_模型與實驗.md](docs/02_模型與實驗.md)；全組比較表 → [results/summary.md](results/summary.md)
+
+## 全組進度（12/8 更新）
+
+| 組員 | 變因 | 實驗 | 結果（OOF pAUC，與自己的 BASE 比） | 結論／W15 合併建議 | W14 簡報 |
+|---|---|---|---|---|---|
+| A 陳啟睿 | 模型架構 | ✅ A1–A3 | A1 0.086（−0.052）、A2 **0.152（+0.014）**、A3 0.149（+0.011） | 預訓練最重要；用 `resnet18` | ✅ [講稿](report/W14_組員A_模型架構.md)、pptx |
+| B 楊凱祺 | 優化器與學習率 | ⏳ B1–B4 未上傳（notebook `isic2024_image_models_B_all` 已備好） | B0 先導（MLP）：SGD 0.158／Adam 0.150／AdamW 0.154 | — | ⏳ |
+| C 吳靜杰 | 正則化與資料增強 | ✅ C1–C4 | C1 0.105（−0.033）、C2 0.139（+0.001）、C3 0.141（+0.003）、C4 0.135（−0.003） | 一定要增強；Dropout 0 或 0.3 皆可 | ✅ [講稿](report/W14_組員C_正則化與資料增強.md) |
+| D 邱梓豪 | 不平衡處理 | ✅ D1–D4（本機跑） | D1 0.136（−0.011）、D2 0.145（−0.002）、D3 0.148（+0.002）、D4 0.147（+0.001） | 抽樣太少會變差；1:20＋BCE 維持即可 → [results/D](results/D/README.md) | ⏳ |
+| E 郭奕和 | 輸入資料與融合 | ✅ E1、E2、LightGBM；E3、E4 有分數但 json 未上傳 | E1 0.103、E2 0.159、LightGBM 0.161；E3 0.163、E4 0.151 | — | ⏳（另負責整合 10 頁） |
+
+**彙整時要注意**
+- **BASE 在不同環境分數不同**：Kaggle 上 A、C 跑的 BASE 每折完全相同（0.1379，可重現）；D 在本機跑是 0.1463。所以 **D1–D4 要跟 D 自己的 BASE 比**，`results/summary.md` 裡 D 那幾列的「與 BASE 差」（以 0.1379 算）不能直接用。
+- 只跑一個隨機種子，差距小於約 0.01（各折標準差）的都視為沒有差別。目前超過這個門檻的只有：A2、A3 變好；A1、C1、D1 變差。
+
+**接下來**
+1. **W14（12/9）**：B 上傳 B1–B4；B、D、E 完成各自 2 頁；E 整合 10 頁簡報並繳交（R7）
+2. **G5**：所有 `exp_XX.json` 到齊後跑 `python src/collect_results.py`（A）
+3. **W15**：`FINAL` 合併各變因確定有效的設定（目前只有 A 的 `resnet18`），跟 BASE 比；最終 Kaggle 提交（E）；GitHub 程式定版（A）
+4. **W17（12/30）**：書面報告各人寫自己那一節，A 整合定稿
 
 ## 快速開始（組員）
 
@@ -92,8 +114,10 @@
 │   ├── isic2024_baseline.ipynb       metadata baseline + EDA 圖
 │   ├── isic2024_image_models.ipynb   圖片實驗（改 EXP 跑不同設定）
 │   ├── isic2024_image_models_A_all.ipynb  組員 A 一次跑完 BASE、A1–A3＋架構比較圖
+│   ├── isic2024_image_models_B_all.ipynb  組員 B 一次跑完 B1–B4
 │   ├── isic2024_image_models_C_all.ipynb  組員 C 一次跑完 BASE、C1–C4
 │   ├── isic2024_image_models_D_all.ipynb  組員 D 一次跑完 D1–D4＋不平衡處理比較圖
+│   ├── isic2024_image_models_D_all_local.ipynb  組員 D 本機版（已執行，含 BASE、D1–D4 輸出）
 │   ├── isic2024_multimodal.ipynb     多模態網路（E4）
 │   └── isic2024_submission.ipynb     融合、最終提交（E3）
 ├── src/
@@ -105,8 +129,8 @@
 │   ├── train_lgbm.py       LightGBM
 │   ├── train_mlp.py        LR、MLP、消融實驗
 │   └── collect_results.py  彙整全組實驗結果
-├── figures/                實驗結果圖
-├── results/                各人的實驗結果 json、全組比較表 summary.md
+├── figures/                實驗結果圖（A、C、D 各自的圖在 figures/A、C、D）
+├── results/                各人的實驗結果 json、全組比較表 summary.md；各組詳細結果在 results/A、C、D
 ├── report/                 書面報告草稿
 └── data/、models/、reports/  執行後產生（不上傳）
 ```
