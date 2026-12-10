@@ -70,7 +70,7 @@
 **接下來**
 1. **12/11（五）**：B 上傳 B1–B4（最後期限）；E 開始 Kaggle 重交
 2. **G5**：B 的 `exp_B*.json` 到齊後再跑一次 `python src/collect_results.py`（A；D 的本機 BASE、E3 已自動處理）
-3. **12/15（二）前**：`FINAL`＝ResNet-18＋cosine 學習率排程，跟 A2 比（B 有明確有效的設定就一起加）（A）；Kaggle 重交 E3 流程、圖片特徵換成 ResNet-18，截 Leaderboard 圖（E）；投影片 15 頁以上＋第一版程式碼上傳 E-Learning（E 整合）
+3. **12/15（二）前**：`FINAL`＝ResNet-18，B 有明確有效的設定就一起加後重跑；B 沒有的話 FINAL 就是 A2（0.1524），不用重跑（A）；Kaggle 重交 E3 流程、圖片特徵換成 ResNet-18，截 Leaderboard 圖（E）；投影片 15 頁以上＋第一版程式碼上傳 E-Learning（E 整合）
 4. **12/16（三，W15）**：口頭報告兩場（老師場講方法、助教場 Demo 程式），每人講自己的變因和程式
 5. **12/28（一）23:59**：書面報告 **.docx**，各人寫自己那一節（12/26 前交），A 整合定稿
 
