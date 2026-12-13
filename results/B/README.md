@@ -33,7 +33,7 @@
 
 **要注意的地方（彙整與口試）**
 
-- BASE 引用全組 Kaggle 的 `exp_BASE.json`，不是 D 組本機 BASE，也不是 B 組獨立重跑的結果。
+- BASE 引用全組 Kaggle 的 `exp_BASE.json`，不是本機 BASE，也不是 B 組獨立重跑的結果。
 - B1 同時改變優化器與學習率；Notebook 中 SGD 使用 momentum=0.9、weight_decay=1e-4，Adam 未指定 weight_decay，AdamW 使用 weight_decay=1e-2。因此不能把所有差異單獨歸因於優化器。
 - 實驗只使用一組種子設定（SEED=42，各折另設種子），未進行多種子重複驗證；五折一致改善不等於已證明統計顯著。
 - OOF pAUC 為合併五折預測後的分數，並非各折 pAUC 的算術平均；表中標準差使用樣本標準差。
