@@ -1,0 +1,37 @@
+{
+ "exp": "B1",
+ "member": "B",
+ "variable": "優化器",
+ "change": {
+  "optimizer": "sgd",
+  "lr": 0.01
+ },
+ "kind": "image",
+ "cfg": {
+  "model": "efficientnet_b0",
+  "img": 128,
+  "optimizer": "sgd",
+  "lr": 0.01,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 20,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 4,
+  "pretrained": true
+ },
+ "oof_pauc": 0.1235733301762489,
+ "fold_pauc": [
+  0.11886107534201182,
+  0.12070393164745118,
+  0.1351582135722111,
+  0.12708228402171412,
+  0.12561915637818716
+ ],
+ "params_m": 4.008829,
+ "minutes": 39.806446091334024
+}
