@@ -1,0 +1,42 @@
+{
+ "exp": "FINAL",
+ "member": "全部",
+ "variable": "合併最佳設定",
+ "change": {
+  "model": "resnet18",
+  "lr": 0.001
+ },
+ "kind": "image",
+ "cfg": {
+  "model": "resnet18",
+  "img": 128,
+  "optimizer": "adamw",
+  "lr": 0.001,
+  "aug": "basic",
+  "dropout": 0.3,
+  "neg_ratio": 20,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "epochs": 10,
+  "patience": 3,
+  "bs": 128,
+  "eval_neg": 20000,
+  "workers": 4,
+  "pretrained": true
+ },
+ "oof_pauc": 0.14206700449349796,
+ "fold_pauc": [
+  0.12971156781428547,
+  0.14137616480626936,
+  0.17355094412579744,
+  0.1430679263083697,
+  0.14281397254539796
+ ],
+ "params_m": 11.177025,
+ "minutes": 50.38431008259455,
+ "norm_mean": [
+  0.485,
+  0.456,
+  0.406
+ ]
+}

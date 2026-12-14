@@ -106,7 +106,7 @@ def main() -> None:
     for n in notes:
         lines += ["", n]
 
-    best = df[(df.exp != "BASE") & (df.exp != "LGBM")].sort_values("oof_pauc", ascending=False).groupby("member").head(1)
+    best = df[~df.exp.isin(["BASE", "LGBM", "FINAL"])].sort_values("oof_pauc", ascending=False).groupby("member").head(1)
     lines += ["", "## 各變因最好的設定（W15 合併用）", ""]
     for r in best.itertuples():
         ok = abs(r.vs_base) >= NOISE and r.wins in ("—", "4/5", "5/5")
@@ -115,6 +115,19 @@ def main() -> None:
             verdict = "整體最高，但只比單用 LightGBM 高一點（見上方 †）"
         wins = "沒有逐折分數" if r.wins == "—" else f"贏 {r.wins} 折"
         lines.append(f"- {r.member}（{r.variable}）：{r.exp}，{r.oof_pauc:.4f}（與 BASE 差 {r.vs_base:+.4f}，{wins}）→ {verdict}")
+    fin = df[df.exp == "FINAL"]
+    if len(fin):
+        f = fin.iloc[0]
+        lines += ["", "## FINAL（合併各變因有效的設定）", "",
+                  f"FINAL 改了 {f.change}，OOF {f.oof_pauc:.4f}。跟各單一設定比（同一套 5 折）："]
+        fres = json.loads((RESULTS_DIR / "exp_FINAL.json").read_text(encoding="utf-8"))["fold_pauc"]
+        for e in ["BASE"] + [x for x in ("A2", "B3") if x in set(df.exp)]:
+            p = RESULTS_DIR / f"exp_{e}.json"
+            if not p.exists():
+                continue
+            r = json.loads(p.read_text(encoding="utf-8"))
+            w = sum(a > b for a, b in zip(fres, r["fold_pauc"]))
+            lines.append(f"- 比 {e}（{r['oof_pauc']:.4f}）：差 {f.oof_pauc - r['oof_pauc']:+.4f}，5 折中贏 {w} 折")
     text = "\n".join(lines) + "\n"
     (RESULTS_DIR / "summary.md").write_text(text, encoding="utf-8")
     print(text)
