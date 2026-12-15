@@ -1,5 +1,5 @@
 # 畫 FINAL、A2、B3 的訓練 loss 對比圖 → figures/FINAL/FINAL_vs_A2_B3_train_loss.png
-# 用法：python src/plot_final_loss.py
+# 用法：python src/plot_final_loss.py（另外輸出投影片用的小圖 *_slide.png）
 import csv, os, sys
 import matplotlib
 matplotlib.use('Agg')
@@ -52,3 +52,37 @@ fig.tight_layout(rect=(0, 0.03, 1, 1))
 out = os.path.join(root, 'figures/FINAL/FINAL_vs_A2_B3_train_loss.png')
 fig.savefig(out, facecolor='white')
 print(out)
+
+# ---- 投影片用的小圖（第 21 頁右上，約 6 × 2.4 吋，字放大） ----
+BG = '#faf9f5'  # 投影片背景色
+short = {'A2': 'ResNet-18，3e-4', 'B3': 'EfficientNet-B0，1e-3', 'FINAL': 'ResNet-18，1e-3'}
+fig, ax = plt.subplots(figsize=(6.0, 2.45), dpi=300)
+for code, desc, p, col in S:
+    rows = list(csv.DictReader(open(os.path.join(root, p), encoding='utf8')))
+    folds = {}
+    for r in rows:
+        folds.setdefault(int(r['fold']), []).append((int(r['epoch']) + 1, float(r['train_loss'])))
+    for v in folds.values():
+        ax.plot([e for e, _ in v], [l for _, l in v], color=col, lw=0.8, alpha=0.25, zorder=1)
+    eps = sorted({e for v in folds.values() for e, _ in v})
+    mean = [sum(l for v in folds.values() for e, l in v if e == ep) /
+            sum(1 for v in folds.values() for e, _ in v if e == ep) for ep in eps]
+    ax.plot(eps, mean, color=col, lw=2, marker='o', ms=3.5, mec='white', mew=0.8,
+            label=f'{code}：{short[code]}', zorder=3)
+ax.axvline(7, color='#bdbdbd', lw=0.8, ls='--', zorder=0)
+ax.text(7.1, 0.165, '第 7 輪', color=SUB, fontsize=10.5, va='center')
+ax.set_xlabel('epoch（訓練輪數）', color=TXT, fontsize=11, labelpad=1)
+ax.set_ylabel('訓練 loss', color=TXT, fontsize=11)
+ax.set_xticks(range(1, 11)); ax.set_ylim(0.075, 0.26); ax.set_yticks([0.10, 0.15, 0.20, 0.25])
+ax.grid(axis='y', color='#e7e7e7', lw=0.6); ax.set_axisbelow(True)
+for s in ['top', 'right']:
+    ax.spines[s].set_visible(False)
+for s in ['left', 'bottom']:
+    ax.spines[s].set_color('#bdbdbd')
+ax.tick_params(colors=SUB, labelsize=10)
+ax.legend(frameon=False, loc='upper right', fontsize=10.5, handlelength=1.4)
+fig.tight_layout(pad=0.3)
+out2 = os.path.join(root, 'figures/FINAL/FINAL_vs_A2_B3_train_loss_slide.png')
+fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
+fig.savefig(out2, facecolor=BG)
+print(out2)
