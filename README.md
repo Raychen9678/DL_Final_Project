@@ -46,7 +46,15 @@
 | 融合：多模態（E4，圖片＋表格一起訓練） | 0.151 |
 | 融合：Stacking（E3，LightGBM＋圖片預測） | **0.163** |
 
-**Kaggle 實際提交**（LightGBM）：private **0.149**、public 0.171，與本地 CV 0.161 接近 → 按病人切的驗證方式可靠。
+**Kaggle 實際提交**（分數都是 pAUC，比賽結束後的 Late Submission）：
+
+| 提交 | 用了什麼 | notebook | private | public |
+|---|---|---|---|---|
+| 第一次 | LightGBM，只用表格 | `isic2024_baseline.ipynb` | 0.14914 | 0.17137 |
+| 第二次 | LightGBM＋BASE 圖片預測（Stacking） | `isic2024_submission_E3_BASE.ipynb` | 0.15861 | 0.17504 |
+| 第三次（最終） | LightGBM＋B3 圖片預測（Stacking） | `isic2024_submission_E3_B3.ipynb` | 0.16204 | 0.17348 |
+
+第一次的 private 0.149 與本地 CV 0.161 接近 → 按病人切的驗證方式可靠。
 
 詳細結果與消融實驗 → [docs/02_模型與實驗.md](docs/02_模型與實驗.md)；全組比較表 → [results/summary.md](results/summary.md)
 
@@ -110,7 +118,11 @@
 │   ├── isic2024_image_models_D_all.ipynb  D 的 Kaggle 版（D 實際是用下面的本機版跑，程式相同）
 │   ├── isic2024_image_models_D_all_local.ipynb  D 本機版（實際結果，含 BASE、D1–D4 輸出）
 │   ├── isic2024_multimodal.ipynb     E4 多模態網路
-│   └── isic2024_submission.ipynb     E3 融合、最終提交
+│   ├── isic2024_submission.ipynb     E3 融合（通用版，自動偵測 Input 裡的圖片實驗）
+│   ├── isic2024_FINAL.ipynb          FINAL（ResNet-18＋lr 1e-3，0.1421）
+│   ├── isic2024_B3_rerun.ipynb       重跑 B3，產生最終提交要用的模型權重
+│   ├── isic2024_submission_E3_BASE.ipynb  第二次 Kaggle 提交（LightGBM＋BASE）
+│   └── isic2024_submission_E3_B3.ipynb    最終 Kaggle 提交（LightGBM＋B3）
 ├── src/                      本機跑的 Python 程式
 │   ├── config.py           路徑與參數
 │   ├── download_data.py    下載資料
